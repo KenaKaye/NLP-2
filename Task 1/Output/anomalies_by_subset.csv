@@ -1,0 +1,4 @@
+subset,blank_line,empty_word,missing_tag_column,invalid_tag,wrong_column_count,repaired_punct_missing_tag,glued_marks_split,glued_text_dropped_punc_tag
+train,0,23,0,11,0,1,12,10
+validation,0,6,0,1,0,0,6,4
+test,0,2,0,3,0,0,2,2

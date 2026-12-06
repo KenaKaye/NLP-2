@@ -1,0 +1,61 @@
+{
+  "input_file": "wic.vert",
+  "md5": "46c643a5e812f7ccbb2eeeee2bcaccda",
+  "lines": 204821,
+  "markup_line_types": {
+    "<doc": 1065,
+    "<title": 1065,
+    "</title": 1065,
+    "<dateline": 1065
+  },
+  "article_start_tags": 1065,
+  "article_end_tags": 0,
+  "sentence_tags_present": false,
+  "fields_per_line": {
+    "2": 16,
+    "3": 200545
+  },
+  "empty_word_lines": 31,
+  "spaced_token_lines": 5439,
+  "glued_sentence_mark_lines": 20,
+  "distinct_valid_tags": 31,
+  "valid_tag_counts": {
+    "N": 71283,
+    "NP": 33456,
+    "VP": 15411,
+    "PUNC": 13810,
+    "V": 12537,
+    "ADJ": 8925,
+    "VREL": 7481,
+    "NUMCR": 5791,
+    "PREP": 5536,
+    "VN": 5237,
+    "NC": 4627,
+    "NUMP": 2520,
+    "NPC": 2376,
+    "ADV": 2306,
+    "ADJP": 2281,
+    "PRONP": 1514,
+    "CONJ": 1371,
+    "PRON": 1042,
+    "AUX": 1001,
+    "VPC": 864,
+    "NUMOR": 256,
+    "ADJC": 233,
+    "VC": 190,
+    "UNC": 170,
+    "ADJPC": 95,
+    "PRONPC": 80,
+    "PRONC": 67,
+    "NUMPC": 49,
+    "NUMC": 29,
+    "PREPC": 5,
+    "INT": 2
+  },
+  "invalid_tag_values": {
+    "1": 13,
+    "::": 1,
+    "1 298": 1,
+    "75": 1
+  }
+}

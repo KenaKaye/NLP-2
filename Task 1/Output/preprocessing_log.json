@@ -1,0 +1,68 @@
+{
+  "input_file": "wic.vert",
+  "input_md5": "46c643a5e812f7ccbb2eeeee2bcaccda",
+  "seed": 42,
+  "articles": 1065,
+  "split_articles": {
+    "train": 852,
+    "validation": 106,
+    "test": 107
+  },
+  "lines_total": 204821,
+  "markup_lines_skipped": 4260,
+  "dateline_lines_skipped": 1065,
+  "other_markup_lines_skipped": 0,
+  "lines_kept": 200515,
+  "tokens_kept": 200519,
+  "D1_sentences": 8078,
+  "D1_boundary_sources": {
+    "mark": 8058,
+    "glued_mark": 20,
+    "title_start": 0,
+    "title_end": 0,
+    "article_end": 0,
+    "eof": 0
+  },
+  "sentences_without_final_mark": 0,
+  "D1b_glued_marks_split": 20,
+  "D1b_glued_text_dropped_punc_tag": 16,
+  "D2_repaired_punct_missing_tag": 1,
+  "D2_dropped_invalid_tag": 15,
+  "D2_dropped_missing_tag_column": 0,
+  "D2_dropped_wrong_column_count": 0,
+  "D2_dropped_blank_line": 0,
+  "D2b_dropped_empty_word": 31,
+  "malformed_total": 47,
+  "D3_spaced_units_kept": 5424,
+  "D4_headline_sentences": 1068,
+  "D7_romanisation_values_dropped": 200514,
+  "D12_lines_with_invalid_utf8_bytes": 8,
+  "D12_c1_control_chars_mapped_to_cp1252": 8,
+  "D12_replacement_chars_after_decoding": 0,
+  "example_line_numbers": {
+    "repaired_punct_missing_tag": [
+      10941
+    ],
+    "empty_word": [
+      20093,
+      23201,
+      28925,
+      47016,
+      52799
+    ],
+    "invalid_tag": [
+      34243,
+      42943,
+      47993,
+      58318,
+      74923
+    ],
+    "encoding_fallback": [
+      16730,
+      16744,
+      29650,
+      30565,
+      58737
+    ]
+  }
+}
