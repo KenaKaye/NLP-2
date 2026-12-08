@@ -1,0 +1,3 @@
+known_words,accuracy
+every training word,0.815101
+training words seen at least twice,0.785314
