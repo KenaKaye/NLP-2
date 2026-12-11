@@ -1,0 +1,8 @@
+# Task 4 demo input: one text per line, written for this demo (not from WIC).
+# Lines starting with # are ignored. Run: python "Task 4/tagger.py" --demo
+ተማሪዎቹ ዛሬ ጠዋት ወደ ትምህርት ቤት በእግር ሄዱ።
+የአዲስ አበባ ከተማ አስተዳደር በከተማዋ አዲስ መንገድ መገንባት ጀመረ።
+ገበሬዎች በዚህ ዓመት ጥሩ ዝናብ በማግኘታቸው ደስተኞች ናቸው ።
+ዶክተሩ ለታካሚዎቹ፣ "መድኃኒቱን በየቀኑ ውሰዱ" ብሎ መከራቸው።
+ኢትዮጵያ በ2025 ከ300 ሺህ ቶን በላይ ቡና ወደ ውጭ ሀገራት ልካለች።
+እናቴ ትናንት ማታ ጣፋጭ ዳቦ ጋገረች ። ልጆቿም በደስታ በሉት!
