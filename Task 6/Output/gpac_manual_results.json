@@ -1,0 +1,20 @@
+{
+  "sentences": 30,
+  "tokens": 510,
+  "tokens_skipped_tokenisation_errors": 7,
+  "skipped_examples": [
+    "\u12c8\u1321\u1361\u1361\u12e8\u12a4\u121d\u1263\u1232\u12cd",
+    "\u121d",
+    "\u12dc\u1293\u12cd\u1362\u12ed\u1204\u1295",
+    "\u12a0\u120d\u1273\u12e8\u121d\u1362\u12ed\u1204\u12cd\u1293",
+    "\u12cd",
+    "\u12ed\u1320\u1260\u1243\u120d\u1362\u12e82019",
+    "\u12ed\u1228\u1233\u120d\u1362\u1243\u120d\u1295"
+  ],
+  "accuracy": 0.7549,
+  "macro_f1": 0.4885,
+  "weighted_f1": 0.7429,
+  "note": "macro F1 averages over tags present in gold or predictions of this small sample",
+  "annotator_agreement": 0.7863,
+  "cohens_kappa": 0.7579
+}
