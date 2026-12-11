@@ -1,0 +1,75 @@
+{
+ "validation_check_accuracy": 0.8532780317669794,
+ "hmm": {
+  "tokens": 20526,
+  "accuracy": 0.8592029620968528,
+  "macro_f1": 0.5943768404833836,
+  "weighted_f1": 0.8567824730871225,
+  "tags_in_macro": 30,
+  "known_tokens": 16746,
+  "known_accuracy": 0.9042756479159202,
+  "unknown_tokens": 3780,
+  "unknown_accuracy": 0.6595238095238095,
+  "seen_tokens": 17826,
+  "seen_accuracy": 0.8890945809491754,
+  "unseen_tokens": 2700,
+  "unseen_accuracy": 0.6618518518518518,
+  "once_tokens": 1080,
+  "once_accuracy": 0.6537037037037037
+ },
+ "baseline": {
+  "tokens": 20526,
+  "accuracy": 0.8176946311994544,
+  "macro_f1": 0.5814577283860032,
+  "weighted_f1": 0.8099423009069836,
+  "tags_in_macro": 30,
+  "known_tokens": 16746,
+  "known_accuracy": 0.909709781440344,
+  "unknown_tokens": 3780,
+  "unknown_accuracy": 0.41005291005291006,
+  "seen_tokens": 17826,
+  "seen_accuracy": 0.9018287894087288,
+  "unseen_tokens": 2700,
+  "unseen_accuracy": 0.26222222222222225,
+  "once_tokens": 1080,
+  "once_accuracy": 0.7796296296296297
+ },
+ "baseline_default_tag": "N",
+ "model": {
+  "unk_mode": "classes",
+  "alpha": 0.01,
+  "k": 1
+ },
+ "top_confusions": [
+  {
+   "gold": "VP",
+   "predicted": "NP",
+   "count": 214,
+   "row_share": 0.1395955642530985
+  },
+  {
+   "gold": "ADJ",
+   "predicted": "N",
+   "count": 148,
+   "row_share": 0.15727948990435706
+  },
+  {
+   "gold": "VP",
+   "predicted": "VREL",
+   "count": 144,
+   "row_share": 0.09393346379647749
+  },
+  {
+   "gold": "NP",
+   "predicted": "VP",
+   "count": 137,
+   "row_share": 0.04124021673690548
+  },
+  {
+   "gold": "ADJP",
+   "predicted": "NP",
+   "count": 113,
+   "row_share": 0.47478991596638653
+  }
+ ]
+}
