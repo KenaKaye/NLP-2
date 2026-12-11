@@ -1,0 +1,124 @@
+{
+  "tokens": 510,
+  "errors": 125,
+  "accuracy": 0.7549,
+  "known_tokens": 273,
+  "known_accuracy": 0.9048,
+  "unknown_tokens": 237,
+  "unknown_share_of_tokens": 0.4647,
+  "unknown_accuracy": 0.5823,
+  "errors_on_unknown_words": 99,
+  "unknown_share_of_errors": 0.792,
+  "errors_on_words_ending_in_question_mark": 4,
+  "errors_that_are_unknown_spelling_variants": 2,
+  "spelling_variant_examples": [
+    "መሠረት",
+    "ዓመትም"
+  ],
+  "top_confusions": [
+    [
+      [
+        "V",
+        "N"
+      ],
+      15
+    ],
+    [
+      [
+        "VREL",
+        "NP"
+      ],
+      10
+    ],
+    [
+      [
+        "V",
+        "VP"
+      ],
+      8
+    ],
+    [
+      [
+        "ADJ",
+        "N"
+      ],
+      6
+    ],
+    [
+      [
+        "ADV",
+        "N"
+      ],
+      5
+    ],
+    [
+      [
+        "VP",
+        "NP"
+      ],
+      5
+    ],
+    [
+      [
+        "NP",
+        "VP"
+      ],
+      3
+    ],
+    [
+      [
+        "PRON",
+        "VP"
+      ],
+      3
+    ],
+    [
+      [
+        "PRONP",
+        "NP"
+      ],
+      3
+    ],
+    [
+      [
+        "NP",
+        "NPC"
+      ],
+      3
+    ]
+  ],
+  "top_confusions_by_gold_tag": [
+    [
+      "V",
+      27
+    ],
+    [
+      "VREL",
+      17
+    ],
+    [
+      "ADJ",
+      10
+    ],
+    [
+      "NP",
+      9
+    ],
+    [
+      "N",
+      9
+    ],
+    [
+      "ADV",
+      9
+    ],
+    [
+      "VP",
+      8
+    ],
+    [
+      "PRON",
+      7
+    ]
+  ]
+}

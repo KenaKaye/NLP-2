@@ -1,0 +1,201 @@
+{
+  "tokens": 20526,
+  "errors": 2890,
+  "accuracy": 0.8592,
+  "unknown_tokens": 3780,
+  "unknown_share_of_tokens": 0.1842,
+  "errors_on_unknown_words": 1287,
+  "unknown_share_of_errors": 0.4453,
+  "unknown_word_accuracy": 0.6595,
+  "rare_tag_tokens": 214,
+  "rare_tag_errors": 153,
+  "rare_tag_accuracy": 0.285,
+  "rare_tag_share_of_tokens": 0.0104,
+  "tokens_with_quote_attached": 13,
+  "quote_attached_errors": 8,
+  "word_ነው_gold_counts": {
+    "AUX": 64,
+    "V": 13
+  },
+  "word_ነው_hmm_counts": {
+    "AUX": 77
+  },
+  "top_confusions_all": [
+    [
+      [
+        "VP",
+        "NP"
+      ],
+      214
+    ],
+    [
+      [
+        "ADJ",
+        "N"
+      ],
+      148
+    ],
+    [
+      [
+        "VP",
+        "VREL"
+      ],
+      144
+    ],
+    [
+      [
+        "NP",
+        "VP"
+      ],
+      137
+    ],
+    [
+      [
+        "ADJP",
+        "NP"
+      ],
+      113
+    ],
+    [
+      [
+        "V",
+        "N"
+      ],
+      102
+    ],
+    [
+      [
+        "N",
+        "NP"
+      ],
+      101
+    ],
+    [
+      [
+        "VREL",
+        "VP"
+      ],
+      89
+    ],
+    [
+      [
+        "N",
+        "ADJ"
+      ],
+      76
+    ],
+    [
+      [
+        "NP",
+        "VREL"
+      ],
+      75
+    ]
+  ],
+  "top_confusions_unknown_words": [
+    [
+      [
+        "VP",
+        "NP"
+      ],
+      119
+    ],
+    [
+      [
+        "V",
+        "N"
+      ],
+      72
+    ],
+    [
+      [
+        "N",
+        "VP"
+      ],
+      71
+    ],
+    [
+      [
+        "VREL",
+        "NP"
+      ],
+      66
+    ],
+    [
+      [
+        "NP",
+        "VP"
+      ],
+      65
+    ],
+    [
+      [
+        "ADJ",
+        "N"
+      ],
+      59
+    ],
+    [
+      [
+        "ADJP",
+        "NP"
+      ],
+      58
+    ],
+    [
+      [
+        "NP",
+        "VREL"
+      ],
+      54
+    ],
+    [
+      [
+        "NC",
+        "N"
+      ],
+      44
+    ],
+    [
+      [
+        "V",
+        "VP"
+      ],
+      44
+    ]
+  ],
+  "top_gold_tags_wrong_on_ADJ_to_N": [
+    [
+      "ወይዘሮ",
+      5
+    ],
+    [
+      "አምባሳደር",
+      4
+    ],
+    [
+      "ምርጥ",
+      4
+    ],
+    [
+      "ፕሬዚዳንት",
+      3
+    ],
+    [
+      "ሚኒስትር",
+      3
+    ],
+    [
+      "አሰቃቂ",
+      3
+    ],
+    [
+      "መሪ",
+      3
+    ],
+    [
+      "ተቅላይ ሚኒስትር",
+      3
+    ]
+  ]
+}

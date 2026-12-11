@@ -1,0 +1,14 @@
+source	sentence_id	position	word	gold	predicted	unknown_word	unk_class_used	train_tag_counts_of_word	cause	sentence
+WIC	104	6	ምክትል	N	ADJ	0	ምክትል	"{""ADJ"": 70, ""N"": 66, ""UNC"": 1}"	1 ambiguous word (title or noun, depends on context)	እህፈት ቤቱ እንደገለጸው 27 ሚኒስትር ዴኤታዎችና ምክትል ሚኒስትሮች ተሹመዋል ።
+WIC	362	10	ነው	V	AUX	0	ነው	"{""AUX"": 507, ""V"": 38, ""PREP"": 1, ""N"": 1, ""NP"": 1}"	1 ambiguous word / inconsistent gold label (copula or verb)	የደቡብ ዩኒቨርስቲ የርቀት ትምህርት ፕሮግራምን ተግባራዊ የሚያደርግበት ትናት እያካሄደ ነው ።
+WIC	147	2	የተሰጠው	VP	VREL	0	የተሰጠው	"{""VREL"": 14, ""VP"": 4}"	5 first-order limit (VP or VREL depends on the clause)	ውሳኔው የተሰጠው በዳኞች ልዩነትና አብላጫ ድምእ ነው ።
+WIC	9	5	ፈንድቶ	V	N	1	<UNK:ፈ_>	never seen	2 unknown word (verb form never seen)	አሮጌ ጸረ-አውሮፕላን ሚሳይል በሞቃዲሾ ፈንድቶ 14 ሰዎች ሞቱ ።
+WIC	34	2	ለጥንታዊና	NP	NPC	1	<UNK:ለ_ና>	never seen	2 unknown word with prefix and suffix (class sees only first and last letter)	በሀረሪ ለጥንታዊና ባህላዊ ቅርሶች ጥበቃ ትኩረት እንደማይሰጥ ተጠቆመ ።
+WIC	100	1	በዚህም	PRONPC	PRONP	0	በዚህም	"{""PRONPC"": 15, ""PRON"": 18, ""PRONP"": 55}"	4 rare tag (PRONPC)	በዚህም መሰረት ምክትል ተቅላይ ሚኒስትርና የገጠር ልማት ሚኒስትር አቶ አዲሱ ለገሰ ፣ የአቅም ግንባታ ማስተባበሪያ ሚኒስትር አቶ ተፈራ ዋልዋ ፣ የንግድና እንዱስትሪ ሚኒስትር አቶ ግርማ ብሩ ፣ የመሰረተ ልማት ሚኒስትር ዶክተር ካሱ እላላ ፣ የገንዘብና የኢኮኖሚ ልማት ሚኒስትር አቶ ሶፊያን አህመድና የፌዴራል ጉዳዮች ሚኒስትር አቶ አባይ ጸሀዬ ሆነው ተሾመዋል ።
+WIC	56	7	"ከቷል"""	V	NP	1	<UNK:ከ_>	never seen	6 tokenisation (quotation mark attached to the word in WIC)	""" ሻእቢያ ህዝቡን በጭንቀትና ፍርሀት ውስጥ ከቷል"" አርትራዊ ምሁር ።"
+GPAC	14	1	እኔ	PRON	VP	1	<UNK:እ_>	never seen	3 domain shift (first-person pronoun, not in news text)	እኔ አላወቅሁም ፣ እመቤቴ ፡ ፡ ግን እዚህ ቤት ውስጥ ሸረሪት ሳይኖር አይቀርም ፡ ፡ ጄን ትላንት የሆነ ሰው በሩ ጋ ሲስምሽ አይቼዋለሁ ፡ ፡ ለመሆኑ ፖስተኛው ነው ወይስ የወተት አድራሹ ልጅ ነው የሳመሽ?
+GPAC	333	2	ዓመትም	NC	N	1	<UNK>	never seen	3/6 spelling variant (ዓ for አ) not normalised	ከ40 ዓመትም በኋላ በሲና ተራራ አቅራቢያ በሚገኝ ምድረ በዳ ፣ በሚነድ ቁጥቋጦ ነበልባል ውስጥ አንድ መልአክ ተገለጠለት ።
+GPAC	141	21	መሠረት	N	VN	1	<UNK:መ_ት>	never seen	3/6 spelling variant (ሠ for ሰ) not normalised	ኢትዮጵያ በግድቡም ሆነ በዓባይ ው ላይ ያላትን ጥቅም የሚያስከብርና አሳልፎ የማይሰጥ እንደሆነ ፣ የታችኞቹ የተፋሰስ አገሮችን ተጠቃሚነትም በዓለም አቀፍ መርሆች መሠረት የሚያረጋግጥ ፣ በሦስቱ አገሮች መካከል ትብብርና መልካም ግንኙነትን የሚያሰፍን እንደሆነ ምንጮች አክለዋል ።
+GPAC	45	27	ያፍራሉ?	V	VREL	1	<UNK:ያ_>	never seen	6 tokenisation (question mark attached to the word)	የመሳሰሉ ብዙ ብዙ መራር ቃላት ዘነበባቸው እና አፍረው ሹልክ ብለው ወጡ፡፡የኤምባሲው ተወካዬች ሌላ ቀን ለፀሎት ቤተክርስቲያን አልታዩም ለልመና ሲሆን ግን የለማኝ መንግስት ስራ አስፈፃሚዎች ስለሆኑ መቼ ያፍራሉ?
+GPAC	367	2	ሁሉንም	PRONC	ADJ	0	ሁሉንም	"{""ADJ"": 5, ""PRON"": 2, ""ADJC"": 1, ""PRONC"": 3}"	4 rare tag (PRONC)	ወይንም ሁሉንም ማሰባሰብ ላንችልም እንችላለን ።
+GPAC	14	5	፡	PUNC	V	0	፡	"{""PUNC"": 6}"	6 tokenisation (the old full stop is split into two tokens)	እኔ አላወቅሁም ፣ እመቤቴ ፡ ፡ ግን እዚህ ቤት ውስጥ ሸረሪት ሳይኖር አይቀርም ፡ ፡ ጄን ትላንት የሆነ ሰው በሩ ጋ ሲስምሽ አይቼዋለሁ ፡ ፡ ለመሆኑ ፖስተኛው ነው ወይስ የወተት አድራሹ ልጅ ነው የሳመሽ?
