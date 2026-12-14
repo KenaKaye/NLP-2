@@ -127,14 +127,14 @@ The cleaning rules are structural: they handle format anomalies only, and they a
 |---|---|---|
 | 3.1 inspect the file before coding and document it | Met | Section 1; `inspection.json` |
 | 3.1 rule 1: sentences as ordered sequences | Met | Section 3; `train/validation/test.tsv` |
-| 3.1 rule 2: keep word order and sentence boundaries | Met, with inferred boundaries | Word order is preserved. The file has no sentence tags, so boundaries are inferred (section 3). |
+| 3.1 rule 2: keep word order and sentence boundaries | Partly met | Word order is preserved. The file has no sentence tags, so boundaries are inferred, not kept (section 3). |
 | 3.1 rule 3: exactly one tag per token; malformed fixed or dropped and counted | Met | Section 2; each token checked against the tag pattern |
 | 3.1 rule 4: keep the WIC tagset | Met | Section 4; tagset check passed |
 | 3.1 rule 5: log every corpus-changing decision with its count | Met | Section 2; `preprocessing_log.json` |
 | 3.2: article-level split, 80/10/10, no article in two subsets | Met | Section 6; assertion in the split cell |
 | 3.2: seed fixed and reported | Met | seed in preprocessing_log.json and article_split.json |
 | 3.2: sentences and tokens reported per subset | Met | Section 5; `summary_table.csv` |
-| 3.2: test set used for no design choice | Met | Section 7; `anomalies_by_subset.csv` |
+| 3.2: test set used for no design choice | Partly met | No modelling choice used the test set, but the cleaning rules came from a format scan of the whole file, test articles included (section 7; `anomalies_by_subset.csv`). |
 | Task 1.1: parse into (word, tag) sentences | Met | Section 3 |
 | Task 1.2: punctuation decided and documented | Met | Section 2 (D1, D1b, D2, D5); punctuation report |
 | Task 1.3: tag inventory with count and share | Met | Section 4; `tag_inventory.csv` |

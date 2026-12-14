@@ -13,7 +13,7 @@ A command-line tool, with an optional window, that tags raw Amharic text using t
 Python 3 with NumPy (Matplotlib is only needed for Tasks 2 and 5). From the repository root:
 
 ```
-pip install -r "Task 2/requirements.txt"
+pip install -r requirements.txt
 ```
 
 The window uses Tkinter, which comes with the standard Windows and macOS Python installers.

@@ -3,7 +3,7 @@
 From the repository root:
 
 ```
-pip install -r "Task 2/requirements.txt"
+pip install -r requirements.txt
 python "Task 5/evaluate.py"
 ```
 
