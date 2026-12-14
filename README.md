@@ -2,6 +2,18 @@
 
 A supervised first-order HMM part-of-speech tagger for Amharic. It is trained on the annotated WIC news corpus, decodes with a Viterbi algorithm written from scratch, and is applied to the unannotated GPAC corpus.
 
+## Group members
+
+| Name | Student ID | Task |
+|---|---|---|
+| Kena Ararso | UGR/9085/15 | Task 1: WIC corpus preprocessing |
+| Bisrat Dereje | UGR/3229/15 | Task 2: HMM parameter estimation |
+| Biruk Dereje | UGR/6190/15 | Task 3: Viterbi decoding |
+| Hailemichael Molla | UGR/3669/15 | Tasks 4 and 5: integrated tagger and WIC evaluation |
+| Betelhem Melese | UGR/3224/15 | Tasks 6 and 7: GPAC application and error analysis |
+
+The full technical report is [Technical_Report.pdf](Technical_Report.pdf).
+
 | Result | Value |
 |---|---|
 | WIC test accuracy | 85.92% (most-frequent-tag baseline: 81.77%) |
