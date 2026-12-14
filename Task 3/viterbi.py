@@ -123,6 +123,29 @@ def pick_examples(sentences, lookup):
     return selected[:3]
 
 
+def pick_worked_examples(sentences, lookup):
+    """Select exactly three training sentences of 3–4 words."""
+    candidates = [
+        (index, sentence)
+        for index, sentence in enumerate(sentences)
+        if len(sentence) in (3, 4)
+    ]
+    unknown = [
+        item for item in candidates
+        if any(not lookup.is_known(word) for word, _ in item[1])
+    ]
+    known = [
+        item for item in candidates
+        if not any(not lookup.is_known(word) for word, _ in item[1])
+    ]
+    if len(unknown) < 1:
+        raise ValueError("Need at least one 3–4 word training sentence with an unknown word")
+    selected = known[:2] + unknown[:1]
+    if len(selected) != 3:
+        raise ValueError("Need exactly three 3–4 word training sentences")
+    return sorted(selected, key=lambda item: item[0])
+
+
 def format_tagged_sentence(sentence, lookup, path, tags):
     rows = []
     for (word, _), tag_id in zip(sentence, path):
@@ -136,16 +159,9 @@ def format_tagged_sentence(sentence, lookup, path, tags):
     return markdown_table(["Word", "HMM symbol", "Vocabulary", "Predicted tag"], rows)
 
 
-def work_example(train, lookup, tags, log_pi, log_A, log_B):
-    """Create the exact trace for the shortest four-token training sentence."""
-    candidates = [
-        (index, sentence)
-        for index, sentence in enumerate(train)
-        if len(sentence) == 4
-    ]
-    if not candidates:
-        raise ValueError("No four-token training sentence is available")
-    sentence_index, sentence = candidates[0]
+def work_example(example_number, source_name, sentence_index, sentence,
+                 lookup, tags, log_pi, log_A, log_B):
+    """Create one exact, position-by-position Viterbi trace."""
     words = [word for word, _ in sentence]
     observations = [lookup.index(word) for word in words]
     path, best_score, scores, backpointers = viterbi(
@@ -190,12 +206,25 @@ def work_example(train, lookup, tags, log_pi, log_A, log_B):
         for position, word in enumerate(words)
     ]
 
-    return "\n".join([
-        f"### Worked example: train sentence {sentence_index + 1}",
+    sections = [
+        f"### Worked example {example_number}: {source_name} sentence {sentence_index + 1}",
         "",
         f"**Words:** {' '.join(words)}",
         "",
-        f"**Gold tags in Task 1:** {' '.join(tag for _, tag in sentence)}",
+        "**Mapped HMM symbols:**",
+        "",
+        markdown_table(
+            ["Position", "Surface word", "HMM symbol", "Unknown?"],
+            [
+                [
+                    position + 1,
+                    f"**{word}**" if not lookup.is_known(word) else word,
+                    lookup.symbol(word),
+                    "yes" if not lookup.is_known(word) else "no",
+                ]
+                for position, (word, _) in enumerate(sentence)
+            ],
+        ),
         "",
         "**Initial probabilities π(t)** (all states):",
         "",
@@ -205,7 +234,7 @@ def work_example(train, lookup, tags, log_pi, log_A, log_B):
         "",
         markdown_table(["t′ \\\\ t"] + tags, transition_rows),
         "",
-        "**Emission probabilities B(t, wᵢ)** for the four observed words:",
+        f"**Emission probabilities B(t, wᵢ)** for the {len(words)} observed words:",
         "",
         markdown_table(["Tag"] + words, emission_rows),
         "",
@@ -217,6 +246,69 @@ def work_example(train, lookup, tags, log_pi, log_A, log_B):
         "",
         markdown_table(["Current tag"] + [f"Position {pos + 1}" for pos in range(len(words))], pointer_rows),
         "",
+        "**Recursion steps:**",
+        "",
+    ]
+
+    sections.extend([
+        "**Initialization i = 1:**",
+        "",
+        "For every current tag t:",
+        "`V₁(t) = log π(t) + log B(t, w₁)`.",
+        "",
+        markdown_table(
+            ["Tag t", "log π(t)", "log B(t,w₁)", "V₁(t)"],
+            [
+                [
+                    tags[state],
+                    number(log_pi[state]),
+                    number(log_B[state, observations[0]]),
+                    number(scores[0, state]),
+                ]
+                for state in range(tag_count)
+            ],
+        ),
+    ])
+
+    for position in range(1, len(words)):
+        recursion_rows = []
+        for state in range(tag_count):
+            predecessor = int(backpointers[position, state])
+            candidate_score = (
+                scores[position - 1, predecessor]
+                + log_A[predecessor, state]
+            )
+            recursion_rows.append([
+                tags[state],
+                tags[predecessor],
+                number(scores[position - 1, predecessor]),
+                number(log_A[predecessor, state]),
+                number(candidate_score),
+                number(log_B[state, observations[position]]),
+                number(scores[position, state]),
+            ])
+        sections.extend([
+            "",
+            f"**Recursion i = {position + 1} ({words[position]}):**",
+            "",
+            "`Vᵢ(t) = maxₜ′[Vᵢ₋₁(t′) + log A(t′,t)] + log B(t,wᵢ)`.",
+            "",
+            markdown_table(
+                [
+                    "Tag t",
+                    "Best t′",
+                    "Vᵢ₋₁(t′)",
+                    "log A(t′,t)",
+                    "Vᵢ₋₁+log A",
+                    "log B(t,wᵢ)",
+                    "Vᵢ(t)",
+                ],
+                recursion_rows,
+            ),
+        ])
+
+    sections.extend([
+        "",
         "**Chosen path at each position:**",
         "",
         markdown_table(
@@ -224,12 +316,13 @@ def work_example(train, lookup, tags, log_pi, log_A, log_B):
             chosen_rows,
         ),
         "",
-        f"**Termination:** argmax at position 4 is **{tags[path[-1]]}**, "
+        f"**Termination:** argmax at position {len(words)} is **{tags[path[-1]]}**, "
         f"with log score **{number(best_score)}**.",
         "",
         f"**Backtrack:** {' → '.join(tags[state] for state in reversed(path))} "
         f"(right-to-left), yielding **{' '.join(tags[state] for state in path)}**.",
     ])
+    return "\n".join(sections)
 
 
 def build_report(data_dir, output_path):
@@ -238,6 +331,7 @@ def build_report(data_dir, output_path):
     train = read_sentences(data_dir / "train.tsv")
     validation = read_sentences(data_dir / "validation.tsv")
     examples = pick_examples(validation, lookup)
+    worked_examples = pick_worked_examples(train, lookup)
 
     sections = [
         "# Task 3: Viterbi decoding in log space",
@@ -289,12 +383,23 @@ def build_report(data_dir, output_path):
     sections.extend([
         "## Worked trace",
         "",
-        "The following four-token training sentence provides a compact trace. "
-        "The π table, complete A matrix, B values for the observed words, full "
-        "V matrix, and backpointers use the same arrays as the decoder.",
+        "The following three worked examples use only 3–4 word training sentences. "
+        "Exactly one example contains an unknown word. For every worked example, "
+        "the initialization and each recursion position are shown for all 31 tags, "
+        "followed by termination and backtracking.",
         "",
-        work_example(train, lookup, tags, log_pi, log_A, log_B),
-        "",
+    ])
+
+    for worked_number, (sentence_index, sentence) in enumerate(worked_examples, 1):
+        sections.extend([
+            work_example(
+                worked_number, "training", sentence_index, sentence,
+                lookup, tags, log_pi, log_A, log_B
+            ),
+            "",
+        ])
+
+    sections.extend([
         "## Long-sentence underflow demonstration",
         "",
     ])
